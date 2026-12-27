@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#365744"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'"><title>Proyecto 90 días</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#294337;font:16px/1.55 system-ui}header,main,nav{max-width:840px;margin:auto;padding:16px}header{padding-top:36px}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.12}h1{font-size:clamp(36px,7vw,64px);margin:4px 0 16px}h2{font-size:32px;margin:4px 0 18px}h3{font-size:23px;margin:6px 0 12px}small{letter-spacing:.09em}nav{display:flex;gap:5px;flex-wrap:wrap}button,nav a,input,select,textarea{font:inherit;color:inherit}nav a,button{padding:10px 14px;border-radius:24px;border:1px solid #afbcaa;background:white;text-decoration:none;cursor:pointer}a[aria-current],button.primary{background:#365744;color:white}article{background:white;border:1px solid #d8ddd0;border-radius:20px;padding:20px;margin:12px 0}article.accent{background:#dde7d8}label{display:block;padding:7px 0}input:not([type=checkbox]),select,textarea{width:100%;padding:9px;background:#fafaf6;border:1px solid #a9b5a6;border-radius:8px}input[type=checkbox]{accent-color:#365744;width:20px;height:20px;vertical-align:middle}progress{width:100%;accent-color:#52775b}.plate{width:150px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#b87d52 0 25%,#e4c477 25% 50%,#779d73 50%);border:8px solid white;box-shadow:0 0 0 2px #b8bcae;float:left;margin:0 22px 14px 0}article:after{content:'';display:block;clear:both}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.grid button{padding:6px 0;border-radius:8px;min-height:40px}.done{background:#c4d9be}.selected{outline:2px solid #365744}main{padding-bottom:50px}img{max-width:100%;max-height:230px}svg{width:100%;height:110px}#notice{color:#8a3028}p{margin:8px 0}summary{cursor:pointer;padding:8px 0}figure{margin:0} @media(max-width:430px){nav a{font-size:14px;padding:10px}.plate{float:none;margin:12px auto}}
-.exercise{border-top:1px solid #d4dece;padding:12px 0;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}.exercise label{min-width:0;font-size:14px}.exercise input,.exercise select{font-size:16px;min-width:0}.wide{grid-column:1/-1}.goal{padding:14px 0;border-top:1px solid #d4dece}a{color:#31543e}summary{font-weight:600}@media(max-width:600px){.exercise{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise label:first-child{grid-column:1/-1}} </style><header><small>ENERO — MARZO 2027</small><h1>Proyecto 90 días</h1>Camino a mi primer HYROX</header><nav aria-label="Secciones"></nav><main><label>Día del diario<input id="date" type="date" min="2027-01-01" max="2027-03-31"></label><p id="notice" role="alert"></p><section id="view"></section><p id="status" role="status"></p></main>
+.exercise{border-top:1px solid #d4dece;padding:12px 0;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}.exercise label{min-width:0;font-size:14px}.exercise input,.exercise select{font-size:16px;min-width:0}.wide{grid-column:1/-1}.goal{padding:14px 0;border-top:1px solid #d4dece}a{color:#31543e}summary{font-weight:600}@media(max-width:600px){.exercise{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise label:first-child{grid-column:1/-1}} blockquote{margin:6px 0 20px;padding:8px 18px;border-left:3px solid #87a182;font:italic 24px/1.35 Georgia;color:#365744}</style><header><small>ENERO — MARZO 2027</small><h1>Proyecto 90 días</h1>Mi primer HYROX · Base en casa</header><nav aria-label="Secciones"></nav><main><label>Día del diario<input id="date" type="date" min="2027-01-01" max="2027-03-31"></label><p id="notice" role="alert"></p><section id="view"></section><p id="status" role="status"></p></main>
 <script>
 'use strict';
 const tabs=['Inicio','Ejercicio','Comida','Progreso','Calendario'],key='proyecto90.2027.v1',date=document.querySelector('#date'),view=document.querySelector('#view'),statusLine=document.querySelector('#status');
@@ -14,7 +14,7 @@ function save(){try{if(!storageOK)throw Error();localStorage.setItem(key,JSON.st
 const day=()=>db.days[date.value]||{},localDate=()=>new Date(date.value+'T12:00:00'),card=(title,body,accent=false)=>'<article class="'+(accent?'accent':'')+'"><h3>'+title+'</h3>'+body+'</article>';
 function check(k,label,obj=day(),attr='field'){return '<label><input type="checkbox" data-'+attr+'="'+k+'" '+(obj[k]?'checked':'')+'> '+label+'</label>'}
 function field(k,label,type='number'){return '<label>'+label+'<input data-field="'+k+'" type="'+type+'" '+(type==='number'?'min="0" step="any"':'')+' value="'+esc(day()[k])+'"></label>'}
-const activity=d=>({2:'Running',4:'Running',5:'Pesas'}[d.getDay()]||(d.getDay()===6&&[2,4].includes(Math.ceil(d.getDate()/7))?'Tenis':'Descanso'));
+const activity=d=>({2:'Resistencia',4:'Resistencia',5:'Fuerza en casa'}[d.getDay()]||(d.getDay()===6&&[2,4].includes(Math.ceil(d.getDate()/7))?'Tenis':'Descanso'));
 const records=()=>Object.entries(db.days).filter(([,v])=>Object.values(v).some(Boolean)).sort(([a],[b])=>a.localeCompare(b));
 const index=()=>Math.round((Date.parse(date.value)-Date.parse(date.min))/86400000);
 const meals=[['Bol de garbanzos','Mezcla garbanzos cocidos, arroz, tomate y pepino. Aliña con limón.'],['Tortilla con verduras','Saltea espinaca y tomate, añade huevo batido y cocina hasta cuajar. Acompaña con pan.'],['Tacos de frijoles','Calienta tortillas y frijoles. Añade repollo rallado, aguacate y limón.'],['Arroz con pollo','Combina pollo cocido, arroz y verduras salteadas.']];
@@ -28,17 +28,41 @@ const stations=[
  ['Zancadas con saco','100 m','Avanza con zancadas alternas llevando el saco sobre los hombros.'],
  ['Wall balls','100 repeticiones','Haz una sentadilla y al subir lanza el balón a una diana.']
 ];
+const messages=[
+ 'El primer paso también cuenta como una victoria.',
+ 'Hoy tienes otra oportunidad de sorprenderte.',
+ 'Cada vez que vuelves, entrenas la constancia.',
+ 'A veces el valor se parece a ponerse las zapatillas.',
+ 'Tu ritmo es tuyo. Dale tiempo para crecer.',
+ 'La próxima ronda empieza con una respiración.',
+ 'Descansar hoy también es cuidar tu meta.',
+ 'Piensa en lo lejos que has llegado desde aquel primer paso.',
+ 'La confianza se construye cumpliendo pequeñas promesas.',
+ 'Esos segundos que hoy parecen poco son tu punto de partida.',
+ 'Celebra lo que ya puedes hacer. Desde ahí se crece.',
+ 'Hay días en que ganar es volver a intentarlo.',
+ 'En tu sala también empiezan las grandes carreras.',
+ 'Respira, suelta los hombros y date una oportunidad.',
+ 'Un paso más y ya estás en terreno nuevo.',
+ 'Tu primera línea de salida está en casa.'
+];
+function plan(){
+ const week=Math.floor(index()/7)+1;
+ const [rounds,fast,easy]=[[4,20,100],[5,20,100],[5,30,90],[5,30,90],[5,40,90],[5,45,90],[5,60,90],[5,60,90],[5,75,90],[5,90,90],[5,105,90],[5,120,90],[5,120,90]][week-1];
+ const duration=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':'');
+ return {week,interval:rounds+' rondas de '+duration(fast)+' de marcha rápida o trote suave en el sitio y '+duration(easy)+' de marcha lenta'};
+}
 function guide(){
- const week=Math.ceil((index()+1)/7);
- const phase=week<=4?'Aprende los movimientos':week<=8?'Combina carrera y fuerza':'Practica las transiciones';
- const task=week<=4?'Prueba una estación sin buscar velocidad. Si es nueva para ti, pide una demostración en el gimnasio.':week<=8?'El jueves, al terminar un tramo de trote, camina 20 m con una pesa ligera en cada mano. Descansa antes de repetir.':'El jueves prueba dos rondas suaves de 3 minutos de trote y 20 m de caminata con pesas. Descansa entre rondas.';
- return card('Tu primer HYROX','<p>Corres 1 km y haces una estación de ejercicio. Repites esa combinación ocho veces, con una estación distinta cada vez. En total son 8 km y 8 estaciones.</p><h3>Semana '+week+' · '+phase+'</h3><p>'+task+'</p><p><a href="#Ejercicio">Ver entrenamiento y estaciones</a> · <a href="#Progreso">Ver mis metas</a></p>');
+ const {week,interval}=plan();
+ const tips={'Fuerza en casa':'Prueba una vuelta de los tres ejercicios con una silla y una pared.','Resistencia':interval+'. Empieza y termina con 5 minutos de marcha suave.',Tenis:'Tenis opcional. Si prefieres quedarte en casa, prueba una caminata suave.',Descanso:'Hoy toca recuperar. Puedes descansar o caminar un rato por casa.'};
+ return card('Semana '+week+' · '+activity(localDate()),'<p>'+(day().gentle?'Versión suave: descansa o marcha despacio unos minutos.':tips[activity(localDate())])+'</p><p><a href="#Ejercicio">Ver el plan en casa</a> · <a href="#Progreso">Mis metas</a></p>')+
+ '<details><summary>Mi primer HYROX individual</summary><p>En la prueba alternas 1 km de carrera con una estación, ocho veces. Estos 90 días son para ganar resistencia en casa. Puedes hacer todo el plan base sin máquinas y sin correr cinco minutos seguidos.</p></details>';
 }
 function stationsPanel(){
  return card('Las 8 estaciones','<p>Estas son las distancias de la prueba individual. Para aprender, empieza con tramos cortos. Marca cada estación que practiques, aunque solo hagas una parte.</p>'+stations.map(([name,distance,tip],i)=>
  '<details><summary>'+(i+1)+'. '+name+(day()['station'+i]?' ✓':'')+'</summary>'+distance+' · '+tip+check('station'+i,'La practiqué hoy')+'</details>').join('')+'<a href="https://hyrox.com/the-fitness-race/" target="_blank" rel="noreferrer">Ver la prueba oficial</a>');
 }
-const choices=['Sentadilla a silla','Remo con mancuerna','Puente de glúteos','Peso muerto rumano','Press de hombros','Zancadas','Sentadilla con mancuerna','Flexiones',...stations.map(s=>s[0]),'Otro'];
+const choices=['Sentadilla a silla','Flexiones en pared','Elevaciones de talones','Remo con mancuerna','Puente de glúteos','Peso muerto rumano','Press de hombros','Zancadas','Sentadilla con mancuerna','Flexiones',...stations.map(s=>s[0]),'Otro'];
 function exerciseRow(i){
  const prefix='ex'+i+'_';
  const selected=day()[prefix+'name']||'';
@@ -51,24 +75,35 @@ function strength(){
  const ids=Object.keys(day()).map(k=>/^ex(\d+)_/.exec(k)).filter(Boolean).map(m=>Number(m[1]));
  const count=Math.max(1,...ids.map(i=>i+1));
  const legacy=day().sets||day().load?field('sets','Registro anterior','text')+field('load','Carga anterior (kg)'):'';
- return card('Pesas · viernes','<p>Empieza con sentadilla a silla, remo con mancuerna y puente de glúteos. Prueba una serie suave de 6 repeticiones por ejercicio. Descansa entre ejercicios.</p><details><summary>¿Qué pongo en cada campo?</summary>Una serie es un grupo de repeticiones. Si haces 8 sentadillas, descansas y haces otras 8, anota 2 series y 8 reps. Para recorridos, escribe los metros por serie. Anota el peso por mancuerna o 0 si usaste tu propio cuerpo.</details>'+legacy+'<div id="rows">'+Array.from({length:count},(_,i)=>exerciseRow(i)).join('')+'</div><button id="add">+ Añadir ejercicio</button> <button id="extra">+ Otro ejercicio</button>'+check('lift','Completé mi sesión de pesas'));
+ return card('Fuerza en casa · viernes','<p>Haz una vuelta con 5 repeticiones de cada movimiento. Descansa entre ejercicios. Cuando te resulte fácil, prueba 6 a 8 repeticiones y después una segunda vuelta.</p><ol><li><b>Sentadilla a silla.</b> Apoya una silla firme contra la pared. Siéntate lentamente y vuelve a levantarte.</li><li><b>Flexiones en pared.</b> Apoya las manos a la altura del pecho, acerca el torso doblando los codos y empuja para volver.</li><li><b>Elevaciones de talones.</b> Sujétate al respaldo, sube de puntillas y baja despacio.</li></ol><details><summary>¿Qué pongo en cada campo?</summary>Una serie es un grupo de repeticiones. Si haces 8 sentadillas, descansas y haces otras 8, anota 2 series y 8 reps. Para recorridos, escribe los metros por serie. Anota el peso por mancuerna o 0 si usaste tu propio cuerpo.</details>'+legacy+'<div id="rows">'+Array.from({length:count},(_,i)=>exerciseRow(i)).join('')+'</div><button id="add">+ Añadir ejercicio</button> <button id="extra">+ Otro ejercicio</button>'+check('lift','Completé mi sesión de fuerza'));
 }
 function goals(){
  const days=records().map(([,r])=>r);
  const runs=days.filter(r=>r.run).length;
  const lifts=days.filter(r=>r.lift).length;
- const practiced=stations.filter((_,i)=>days.some(r=>r['station'+i])).length;
+ const minutes=days.reduce((sum,r)=>sum+(Number(r.cardio)||0),0);
  const goalsList=[
- ['Mis primeras 2 salidas',runs,2,'Marca «Registré running» en dos días distintos.'],
- ['Mis primeros 4 días de fuerza',lifts,4,'Marca «Completé mi sesión de pesas» al terminar cada sesión.'],
- ['Conocer las 8 estaciones',practiced,8,'En Ejercicio, abre una estación y marca «La practiqué hoy». Cada estación cuenta una vez.']];
+ ['Mis primeros 2 días de resistencia',runs,2,'Marca «Completé mi sesión de resistencia» en dos días distintos.'],
+ ['Mis primeros 4 días de fuerza',lifts,4,'Marca «Completé mi sesión de fuerza» al terminar cada sesión.'],
+ ['Mis primeros 60 minutos acumulados',minutes,60,'Suma los minutos de marcha y trote de todos tus días. Anota la duración total en Ejercicio.']];
  return card('Mis logros',goalsList.map(([title,value,target,hint])=>'<div class="goal"><b>'+title+'</b><p>'+Math.min(value,target)+' de '+target+' · '+(value>=target?'✓ Meta cumplida':(target-value===1?'Te falta 1':'Te faltan '+(target-value)))+'</p><progress aria-label="'+title+'" max="'+target+'" value="'+value+'"></progress>'+(value<target?'<p>'+hint+'</p>':'')+'</div>').join('')+'<a href="#Ejercicio">Registrar entrenamiento</a>',true);
 }
-function home(){let n=records().length,act=activity(localDate()),week=records().filter(([k])=>k<=date.value&&Date.parse(date.value)-Date.parse(k)<7*86400000).length;return card('Día '+(index()+1)+' de 90','<p>'+act+' · '+week+' días registrados en los últimos 7 días</p><progress max="90" value="'+n+'"></progress><p>'+n+' de 90 días con registros</p>',true)+guide()+card('Mis hábitos',check('plate','Preparé un plato equilibrado')+check('water','Tomé agua')+check('rest','Reservé tiempo para descansar'))+card('Día difícil',check('gentle','Hoy elijo una versión suave')+(day().gentle?'<p>Descansa o da un paseo corto. Para comer, prueba garbanzos cocidos con tomate y pan.</p>':''))}
-function workout(){let w=Math.min(12,Math.floor(index()/7)+1),interval=['1 / 2','1 / 2','2 / 2','2 / 2','3 / 2','3 / 2','4 / 2','4 / 2','5 / 2','6 / 2','8 / 2','10 / 2'][w-1];return card('Esta semana','Martes y jueves · running<br>Viernes · pesas<br>Segundo y cuarto sábado · tenis',true)+card('Running · semana '+w,'<p>Alterna trote y caminata a un ritmo cómodo. Minutos de trote / caminata: <b>'+interval+'</b>. Repite según tu energía. Los últimos días puedes repetir la semana 12.</p>'+check('run','Registré running')+field('minutes','Minutos corriendo')+field('km','Distancia (km)'))+strength()+stationsPanel()+card('Tenis',check('tennis','Jugué tenis')+field('tennisTime','Duración (min)'))}
+function home(){let n=records().length,act=activity(localDate()),week=records().filter(([k])=>k<=date.value&&Date.parse(date.value)-Date.parse(k)<7*86400000).length;return '<blockquote>“'+messages[index()%messages.length]+'”</blockquote>'+card('Día '+(index()+1)+' de 90','<p>'+act+' · '+week+' días registrados en los últimos 7 días</p><progress max="90" value="'+n+'"></progress><p>'+n+' de 90 días con registros</p>',true)+guide()+card('Mis hábitos',check('plate','Preparé un plato equilibrado')+check('water','Tomé agua')+check('rest','Reservé tiempo para descansar'))+card('Día difícil',check('gentle','Hoy elijo una versión suave')+(day().gentle?'<p>Descansa o da un paseo corto. Para comer, prueba garbanzos cocidos con tomate y pan.</p>':''))}
+function workout(){
+ const {week,interval}=plan();
+ const cardio=card('Resistencia · semana '+week,
+ '<p>Martes y jueves, en un espacio despejado de casa.</p><ol><li>Marcha suave durante 5 minutos.</li><li><b>'+interval+'.</b></li><li>Termina con 5 minutos de marcha suave.</li></ol>'+
+ '<p>Puedes marchar toda la sesión. Mantén un ritmo que te permita conversar. Si te cuesta, reduce las rondas o repite la semana anterior antes de avanzar.</p>'+
+ (day().gentle?'<p>Hoy elegiste la versión suave. Descansa o marcha despacio unos minutos.</p>':'')+
+ check('run','Completé mi sesión de resistencia')+field('cardio','Minutos totales de marcha y trote')+field('minutes','Minutos de trote dentro del total (opcional)')+field('km','Distancia en km (opcional)'));
+ return card('Mi semana en casa','Martes y jueves · resistencia<br>Viernes · fuerza sin equipo<br>Segundo y cuarto sábado · tenis opcional',true)+
+ (localDate().getDay()===5?strength()+cardio:cardio+strength())+
+ card('Tenis',check('tennis','Jugué tenis')+field('tennisTime','Duración (min)'))+
+ '<details><summary>Para más adelante · las estaciones de HYROX</summary>'+stationsPanel()+'</details>';
+}
 function food(){return card('Mi plato equilibrado','<div class="plate" role="img" aria-label="Medio plato de verduras, un cuarto de proteína y un cuarto de cereales o tubérculos"></div><p>½ verduras y hortalizas</p><p>¼ proteína, como huevo o legumbres</p><p>¼ cereales o tubérculos, como arroz o papa</p>')+card('Comidas fáciles',meals.map(([n,r])=>'<details><summary>'+n+'</summary>'+r+'</details>').join(''))+card('Menú semanal',['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'].map((n,i)=>'<p>'+n+' · '+meals[i%4][0]+'</p>').join('')+field('menu','Mi comida de hoy','text'))+card('Lista de supermercado',['Verduras','Fruta','Garbanzos','Arroz','Huevos','Pollo','Tortillas','Frijoles'].map((n,i)=>check(i,n,db.shopping,'shop')).join(''))}
 function chart(k,label){let points=records().filter(([,r])=>r[k]!==undefined&&r[k]!==''),v=points.map(([,r])=>Number(r[k]));if(!v.length)return '';let min=Math.min(...v),max=Math.max(...v),xy=points.map(([d],i)=>[8+284*(Date.parse(d)-Date.parse(date.min))/86400000/89,85-65*(v[i]-min)/(max-min||1)]);return card(label,'<svg viewBox="0 0 300 100" role="img" aria-label="'+label+', evolución de enero a marzo"><polyline fill="none" stroke="#6d8965" stroke-width="3" points="'+xy.map(p=>p.join(',')).join(' ')+'"/>'+xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#365744"/>').join('')+'</svg><p>Primer registro: '+v[0]+' · Último: '+v.at(-1)+'</p>')}
-function progress(){return goals()+card('Mi registro',field('weight','Peso (kg)')+field('waist','Cintura (cm)')+field('notes','Notas','text')+'<label>Foto opcional<input id="photo" type="file" accept="image/*"></label>'+(day().photo?'<img alt="Foto del día" src="'+esc(day().photo)+'">':''))+['weight','waist','load','minutes'].map((k,i)=>chart(k,['Peso (kg)','Cintura (cm)','Carga (kg)','Running (min)'][i])).join('')+card('Copia personal','<p>El diario se guarda en este navegador. Si borras sus datos, se pierde el historial. La copia incluye las fotos.</p><button class="primary" id="export">Exportar diario</button>')}
+function progress(){return goals()+card('Mi registro',field('weight','Peso (kg)')+field('waist','Cintura (cm)')+field('notes','Notas','text')+'<label>Foto opcional<input id="photo" type="file" accept="image/*"></label>'+(day().photo?'<img alt="Foto del día" src="'+esc(day().photo)+'">':''))+['weight','waist','load','minutes','cardio'].map((k,i)=>chart(k,['Peso (kg)','Cintura (cm)','Carga (kg)','Trote (min)','Marcha y trote (min)'][i])).join('')+card('Copia personal','<p>El diario se guarda en este navegador. Si borras sus datos, se pierde el historial. La copia incluye las fotos.</p><button class="primary" id="export">Exportar diario</button>')}
 function calendar(){let d=localDate();d.setDate(1);let month=d.getMonth(),cells='<span></span>'.repeat((d.getDay()+6)%7);while(d.getMonth()===month){let k=iso(d),done=Object.values(db.days[k]||{}).some(Boolean);cells+='<button aria-label="'+k+', '+activity(d)+(done?', con registro':'')+'" class="'+(done?'done ':'')+(k===date.value?'selected':'')+'" data-day="'+k+'">'+d.getDate()+'</button>';d.setDate(d.getDate()+1)}return card(localDate().toLocaleString('es',{month:'long'}),'<div class="grid">'+['L','M','X','J','V','S','D'].map(x=>'<b>'+x+'</b>').join('')+cells+'</div><p>Verde: día con registro. Cambia el mes con el selector de fecha.</p>')+card('Día seleccionado',activity(localDate())+' · '+(Object.values(day()).some(Boolean)?'Con registro':'Pendiente')+'<p><a href="#Inicio">Abrir diario del día</a></p>')}
 function render(){let t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'Inicio';document.querySelector('nav').innerHTML=tabs.map(n=>'<a href="#'+n+'" '+(n===t?'aria-current="page"':'')+'>'+n+'</a>').join('');view.innerHTML='<h2>'+t+'</h2>'+[home,workout,food,progress,calendar][tabs.indexOf(t)]()}
 window.addEventListener('hashchange',render);date.onchange=()=>{if(!date.value||!date.validity.valid)date.value=date.min;render()};
