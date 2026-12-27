@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#365744"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'"><title>Proyecto 90 días</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#294337;font:16px/1.55 system-ui}header,main,nav{max-width:840px;margin:auto;padding:16px}header{padding-top:36px}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.12}h1{font-size:clamp(36px,7vw,64px);margin:4px 0 16px}h2{font-size:32px;margin:4px 0 18px}h3{font-size:23px;margin:6px 0 12px}small{letter-spacing:.09em}nav{display:flex;gap:5px;flex-wrap:wrap}button,nav a,input,select,textarea{font:inherit;color:inherit}nav a,button{padding:10px 14px;border-radius:24px;border:1px solid #afbcaa;background:white;text-decoration:none;cursor:pointer}a[aria-current],button.primary{background:#365744;color:white}article{background:white;border:1px solid #d8ddd0;border-radius:20px;padding:20px;margin:12px 0}article.accent{background:#dde7d8}label{display:block;padding:7px 0}input:not([type=checkbox]),select,textarea{width:100%;padding:9px;background:#fafaf6;border:1px solid #a9b5a6;border-radius:8px}input[type=checkbox]{accent-color:#365744;width:20px;height:20px;vertical-align:middle}progress{width:100%;accent-color:#52775b}.plate{width:150px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#b87d52 0 25%,#e4c477 25% 50%,#779d73 50%);border:8px solid white;box-shadow:0 0 0 2px #b8bcae;float:left;margin:0 22px 14px 0}article:after{content:'';display:block;clear:both}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.grid button{padding:6px 0;border-radius:8px;min-height:40px}.done{background:#c4d9be}.selected{outline:2px solid #365744}main{padding-bottom:50px}img{max-width:100%;max-height:230px}svg{width:100%;height:110px}#notice{color:#8a3028}p{margin:8px 0}summary{cursor:pointer;padding:8px 0}figure{margin:0} @media(max-width:430px){nav a{font-size:14px;padding:10px}.plate{float:none;margin:12px auto}}
-.exercise{border-top:1px solid #d4dece;padding:12px 0;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}.exercise label{min-width:0;font-size:14px}.exercise input,.exercise select{font-size:16px;min-width:0}.wide{grid-column:1/-1}.goal{padding:14px 0;border-top:1px solid #d4dece}a{color:#31543e}summary{font-weight:600}@media(max-width:600px){.exercise{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise label:first-child{grid-column:1/-1}} blockquote{margin:6px 0 20px;padding:8px 18px;border-left:3px solid #87a182;font:italic 24px/1.35 Georgia;color:#365744}</style><header><small>ENERO — MARZO 2027</small><h1>Proyecto 90 días</h1>Mi primer HYROX · Base en casa</header><nav aria-label="Secciones"></nav><main><label>Día del diario<input id="date" type="date" min="2027-01-01" max="2027-03-31"></label><p id="notice" role="alert"></p><section id="view"></section><p id="status" role="status"></p></main>
+.exercise{border-top:1px solid #d4dece;padding:12px 0;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}.exercise label{min-width:0;font-size:14px}.exercise input,.exercise select{font-size:16px;min-width:0}.wide{grid-column:1/-1}.goal{padding:14px 0;border-top:1px solid #d4dece}a{color:#31543e}summary{font-weight:600}@media(max-width:600px){.exercise{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise label:first-child{grid-column:1/-1}} blockquote{margin:6px 0 20px;padding:8px 18px;border-left:3px solid #87a182;font:italic 24px/1.35 Georgia;color:#365744}.summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.ring{display:grid;place-items:center;width:102px;height:102px;border-radius:50%;background:conic-gradient(#365744 var(--pct),#fff var(--pct))}.ring strong{background:#dde7d8;border-radius:50%;width:80px;line-height:80px;text-align:center;font-size:23px}.total{font:36px Georgia}.bars{display:flex;height:115px;gap:4px;margin:18px 0 32px}.bar{flex:1;position:relative;background:#f3f4ef;display:flex;align-items:end;border-radius:5px}.bar span{background:#90ad89;width:100%;border-radius:4px}.bar small{position:absolute;top:100%;width:100%;text-align:center;font-size:11px;letter-spacing:0}.bar.active{outline:1px solid #365744}.active span{background:#365744}.goal,article{overflow-wrap:anywhere}</style><header><small>ENERO — MARZO 2027</small><h1>Proyecto 90 días</h1>Mi primer HYROX · Base en casa</header><nav aria-label="Secciones"></nav><main><label>Día del diario<input id="date" type="date" min="2027-01-01" max="2027-03-31"></label><p id="notice" role="alert"></p><section id="view"></section><p id="status" role="status"></p></main>
 <script>
 'use strict';
 const tabs=['Inicio','Ejercicio','Comida','Progreso','Calendario'],key='proyecto90.2027.v1',date=document.querySelector('#date'),view=document.querySelector('#view'),statusLine=document.querySelector('#status');
@@ -84,10 +84,29 @@ const moves=[
  ['Marcha con carga lateral','Con una botella en una mano, marcha erguida sin inclinarte. Cuenta cada paso y cambia de mano al terminar.',true],
  ['Rodilla al codo de pie','Acerca una rodilla al codo contrario a un ritmo controlado. Alterna lados.',true]
 ];
+const equipment={
+ 0:['Sentadilla con kettlebell','Sujeta la pesa junto al pecho con ambas manos. Lleva la cadera atrás, baja con control y vuelve a subir.'],
+ 2:['Sentadilla sumo con mancuerna','Sujeta una mancuerna con ambas manos entre las piernas. Separa los pies y baja siguiendo la dirección de los dedos.'],
+ 3:['Pasos laterales con minibanda','Coloca la banda por encima de las rodillas. Flexiona ligeramente las piernas y da pasos cortos a cada lado.',true],
+ 4:['Puente con minibanda','Boca arriba, pon la banda sobre las rodillas. Mantén las rodillas alineadas con los pies mientras subes y bajas la cadera.'],
+ 5:['Peso muerto rumano con mancuernas','Con las pesas cerca de los muslos, lleva la cadera hacia atrás y flexiona ligeramente las rodillas. Vuelve sin arquear la espalda.'],
+ 6:['Aperturas con minibanda','Sentada con los pies apoyados y la banda sobre las rodillas, separa las rodillas y vuelve despacio.'],
+ 7:['Aducción de cadera de lado','Túmbate de lado, cruza el pie superior por delante y eleva despacio la pierna inferior estirada. Empieza sin banda.',true],
+ 9:['Press de hombros con mancuernas','Desde los hombros, empuja las mancuernas ligeras hacia arriba sin arquear la espalda. Baja despacio.'],
+ 11:['Press de pecho con mancuernas','Boca arriba, empuja las mancuernas hacia el techo y baja hasta apoyar suavemente los brazos.'],
+ 12:['Remo con mancuerna','Apoya una mano sobre una superficie firme. Lleva el otro codo hacia la cadera y baja la pesa con control.',true],
+ 13:['Aperturas con banda elástica','Sujeta una banda larga delante del pecho con los brazos casi rectos. Separa las manos y regresa lentamente.'],
+ 14:['Curl de bíceps con mancuernas','Mantén los codos junto al torso y acerca las pesas a los hombros. Baja sin balancearte.'],
+ 18:['Marcha con kettlebell','Sujeta la pesa a un lado y marcha sin inclinar el torso. Cambia de mano a mitad de la serie.',true]
+};
 function routine(){
  const {week}=plan();
  const cycle=Math.floor((week-1)/4);
- const exercises=[0,1,2,3,4].map(group=>moves[4*group+(week-1+cycle*group)%4]);
+ const exercises=[0,1,2,3,4].map(group=>{
+  const id=4*group+(week-1+cycle*group)%4;
+  if(id===5 && week>=9)return ['Peso muerto rumano con barra','Solo si ya dominas la bisagra con mancuernas y puedes manejar la barra vacía. Desde los muslos, deslízala cerca de las piernas llevando la cadera atrás. Vuelve con control. Puedes seguir con mancuernas.'];
+  return equipment[id]||moves[id];
+ });
  const rounds=day().gentle||week<=4?1:2;
  const reps=day().gentle?4:week<=4?6:week<=8?6:8;
  return {week,exercises,rounds,reps};
@@ -96,7 +115,7 @@ function routineGuide(){
  const {week,exercises,rounds,reps}=routine();
  return '<p><b>Semana '+week+' · Cuerpo completo</b></p><p>Marcha unos minutos para entrar en calor. Haz '+rounds+(rounds===1?' vuelta':' vueltas')+' a tu ritmo. Descansa entre movimientos y repite la dosis anterior si lo necesitas.</p>'+
  exercises.map(([name,tip,side])=>'<details class="move"><summary>'+name+' · '+(side?reps/2+' por lado':reps+' reps')+'</summary><p>'+tip+'</p></details>').join('')+
- '<p>Abre cada movimiento para ver cómo hacerlo. Las botellas y la mochila son opcionales. Puedes elegir otra variante en el registro.</p><button class="primary" id="usePlan">Añadir rutina al registro</button><p id="planStatus" role="status"></p>';
+ '<p>Abre cada movimiento para ver cómo hacerlo. Aprende primero el movimiento sin carga. Usa resistencia ligera y añade discos solo si controlas la barra. Puedes elegir otra variante en el registro.</p><button class="primary" id="usePlan">Añadir rutina al registro</button><p id="planStatus" role="status"></p>';
 }
 function addRoutine(){
  const record=db.days[date.value]??={};
@@ -113,20 +132,20 @@ function addRoutine(){
  render();
  document.querySelector('#planStatus').textContent=added?'Anota las series, repeticiones y peso que hiciste. En ejercicios por lado, suma ambos lados.':'Ya tienes los cinco ejercicios en el registro.';
 }
-const choices=[...new Set([...moves.map(m=>m[0]),'Sentadilla a silla','Flexiones en pared','Elevaciones de talones','Remo con mancuerna','Puente de glúteos','Peso muerto rumano','Press de hombros','Zancadas','Sentadilla con mancuerna','Flexiones',...stations.map(s=>s[0]),'Otro'])];
+const choices=[...new Set([...moves.map(m=>m[0]),...Object.values(equipment).map(m=>m[0]),'Peso muerto rumano con barra','Sentadilla con disco','Marcha con mancuernas','Sentadilla a silla','Flexiones en pared','Elevaciones de talones','Remo con mancuerna','Puente de glúteos','Peso muerto rumano','Press de hombros','Zancadas','Sentadilla con mancuerna','Flexiones',...stations.map(s=>s[0]),'Otro'])];
 function exerciseRow(i){
  const prefix='ex'+i+'_';
  const selected=day()[prefix+'name']||'';
  const options=choices.map(name=>'<option '+(name===selected?'selected':'')+'>'+name+'</option>').join('');
  return '<div class="exercise"><label>Ejercicio '+(i+1)+'<select data-field="'+prefix+'name"><option value="">Elegir…</option>'+options+'</select></label>'+
- field(prefix+'sets','Series')+field(prefix+'reps','Reps o m')+field(prefix+'kg','Peso (kg)')+
+ field(prefix+'sets','Series')+field(prefix+'reps','Reps o m')+field(prefix+'kg','Peso (kg)')+'<details class="wide" '+(day()[prefix+'band']?'open':'')+'><summary>Banda o carga adicional</summary>'+field(prefix+'band','Color, resistencia o discos','text')+'</details>'+
  '<div class="wide" '+(selected==='Otro'?'':'hidden')+'>'+field(prefix+'custom','Nombre del ejercicio extra','text')+'</div></div>';
 }
 function strength(){
  const ids=Object.keys(day()).map(k=>/^ex(\d+)_/.exec(k)).filter(Boolean).map(m=>Number(m[1]));
  const count=Math.max(1,...ids.map(i=>i+1));
  const legacy=day().sets||day().load?field('sets','Registro anterior','text')+field('load','Carga anterior (kg)'):'';
- return card('Fuerza en casa · viernes',routineGuide()+'<details><summary>¿Qué pongo en cada campo?</summary>Una serie es un grupo de repeticiones. Si haces 8 sentadillas, descansas y haces otras 8, anota 2 series y 8 reps. Para recorridos, escribe los metros por serie. Anota el peso por mancuerna o 0 si usaste tu propio cuerpo.</details>'+legacy+'<div id="rows">'+Array.from({length:count},(_,i)=>exerciseRow(i)).join('')+'</div><button id="add">+ Añadir ejercicio</button> <button id="extra">+ Otro ejercicio</button>'+check('lift','Completé mi sesión de fuerza'));
+ return card('Fuerza en casa · viernes',routineGuide()+'<details><summary>¿Qué pongo en cada campo?</summary>Una serie es un grupo de repeticiones. Si haces 8 sentadillas, descansas y haces otras 8, anota 2 series y 8 reps. Para recorridos, escribe los metros por serie. Anota los kg por mancuerna, el peso de la kettlebell o el total de barra más discos. Para bandas, deja los kg vacíos y usa el campo de resistencia.</details>'+legacy+'<div id="rows">'+Array.from({length:count},(_,i)=>exerciseRow(i)).join('')+'</div><button id="add">+ Añadir ejercicio</button> <button id="extra">+ Otro ejercicio</button>'+check('lift','Completé mi sesión de fuerza'));
 }
 function goals(){
  const days=records().map(([,r])=>r);
@@ -146,20 +165,77 @@ function workout(){
  '<p>Martes y jueves, en un espacio despejado de casa.</p><ol><li>Marcha suave durante 5 minutos.</li><li><b>'+interval+'.</b></li><li>Termina con 5 minutos de marcha suave.</li></ol>'+
  '<p>Puedes marchar toda la sesión. Mantén un ritmo que te permita conversar. Si te cuesta, reduce las rondas o repite la semana anterior antes de avanzar.</p>'+
  (day().gentle?'<p>Hoy elegiste la versión suave. Descansa o marcha despacio unos minutos.</p>':'')+
- check('run','Completé mi sesión de resistencia')+field('cardio','Minutos totales de marcha y trote')+field('minutes','Minutos de trote dentro del total (opcional)')+field('km','Distancia en km (opcional)'));
+ '<details><summary>Opcional · cuica</summary>Practica el giro sin saltar. Cuando estés cómoda, sustituye un tramo rápido por 10 segundos de saltos bajos y completa el tramo marchando. Cuenta esos segundos dentro del tiempo total.</details>'+field('rope','Cuica (segundos, opcional)')+check('run','Completé mi sesión de resistencia')+field('cardio','Minutos totales de marcha y trote')+field('minutes','Minutos de trote dentro del total (opcional)')+field('km','Distancia en km (opcional)'));
  return card('Mi semana en casa','Martes y jueves · resistencia<br>Viernes · fuerza de cuerpo completo<br>Segundo y cuarto sábado · tenis opcional',true)+
  (localDate().getDay()===5?strength()+cardio:cardio+strength())+
  card('Tenis',check('tennis','Jugué tenis')+field('tennisTime','Duración (min)'))+
  '<details><summary>Para más adelante · las estaciones de HYROX</summary>'+stationsPanel()+'</details>';
 }
-function food(){return card('Alimentación y fuerza','<p>Para apoyar la pérdida de grasa y conservar músculo, combina tu entrenamiento con comidas equilibradas. Incluye una fuente de proteína como huevo, pollo o legumbres, verduras y una porción de arroz, papa o pan. Ajusta las cantidades según tu hambre y tu actividad.</p>',true)+card('Mi plato equilibrado','<div class="plate" role="img" aria-label="Medio plato de verduras, un cuarto de proteína y un cuarto de cereales o tubérculos"></div><p>½ verduras y hortalizas</p><p>¼ proteína, como huevo o legumbres</p><p>¼ cereales o tubérculos, como arroz o papa</p>')+card('Comidas fáciles',meals.map(([n,r])=>'<details><summary>'+n+'</summary>'+r+'</details>').join(''))+card('Menú semanal',['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'].map((n,i)=>'<p>'+n+' · '+meals[i%4][0]+'</p>').join('')+field('menu','Mi comida de hoy','text'))+card('Lista de supermercado',['Verduras','Fruta','Garbanzos','Arroz','Huevos','Pollo','Tortillas','Frijoles'].map((n,i)=>check(i,n,db.shopping,'shop')).join(''))}
+const menuDays=[
+ [['Avena con banana','Mezcla avena, yogur natural y banana en rodajas. Deja reposar diez minutos.'],meals[3],['Sopa de lentejas','Calienta lentejas cocidas con zanahoria, tomate y caldo. Sirve con pan.']],
+ [['Huevos con palta','Cocina los huevos revueltos y sírvelos sobre pan con palta y tomate.'],meals[0],['Tacos de pollo','Rellena tortillas con pollo cocido, repollo, palta y limón.']],
+ [['Yogur con papaya','Combina yogur natural, papaya en cubos, avena y maní.'],['Pescado con papa','Cocina el pescado a la plancha y sirve con papa hervida y ensalada de pepino.'],meals[1]],
+ [['Avena con manzana','Cocina avena en leche con manzana picada y canela. Agrega maní.'],['Lentejas con huevo','Sirve lentejas cocidas con arroz, huevo duro y ensalada de tomate.'],['Ensalada de atún','Combina atún, papa cocida, pepino y limón.']],
+ [['Tostadas con queso','Tuesta pan y añade queso fresco, tomate y un huevo cocido.'],['Pollo con quinua','Mezcla quinua cocida con pollo a la plancha, zanahoria y espinaca.'],meals[2]],
+ [['Panqueques de banana','Pisa una banana, mezcla con huevo y avena. Cocina por ambos lados hasta que cuajen.'],['Carne salteada','Saltea carne en tiras con cebolla y pimiento hasta que esté cocida. Sirve con arroz.'],['Crema de zapallo','Licúa zapallo cocido con caldo. Sirve con queso fresco y tostadas.']],
+ [['Tortilla de espinaca','Cocina huevo batido con espinaca y queso. Acompaña con fruta.'],['Pasta con atún','Mezcla pasta cocida con atún, tomate y espinaca salteada.'],['Bol de quinua','Combina quinua y garbanzos cocidos con pepino, palta y limón.']]
+];
+function mealPlan(){
+ const labels=['Desayuno','Almuerzo','Cena'];
+ const today=(localDate().getDay()+6)%7;
+ const menu=menuDays[today].map(([name,recipe],i)=>'<details open><summary>'+labels[i]+' · '+name+'</summary>'+recipe+'</details>').join('');
+ const week=menuDays.map((items,i)=>'<details><summary>'+['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]+'</summary>'+items.map(([n,r],j)=>'<p><b>'+labels[j]+' · '+n+'</b><br>'+r+'</p>').join('')+'</details>').join('');
+ return card('Menú del día',menu+field('menu','Lo que comí o cambié','text'),true)+card('7 días de ideas',week);
+}
+function food(){return mealPlan()+card('Mi plato equilibrado','<div class="plate" role="img" aria-label="Medio plato de verduras, un cuarto de proteína y un cuarto de cereales o tubérculos"></div><p>½ verduras y hortalizas</p><p>¼ proteína, como huevo o legumbres</p><p>¼ cereales o tubérculos, como arroz o papa</p>')+card('Lista de supermercado',['Verduras','Fruta','Garbanzos','Arroz','Huevos','Pollo','Tortillas','Frijoles','Avena, pan y pasta','Yogur, leche y queso fresco','Maní y canela','Palta y limón','Lentejas y quinua','Atún y pescado','Carne','Papa, zapallo y caldo'].map((n,i)=>check(i,n,db.shopping,'shop')).join(''))}
 function chart(k,label){let points=records().filter(([,r])=>r[k]!==undefined&&r[k]!==''),v=points.map(([,r])=>Number(r[k]));if(!v.length)return '';let min=Math.min(...v),max=Math.max(...v),xy=points.map(([d],i)=>[8+284*(Date.parse(d)-Date.parse(date.min))/86400000/89,85-65*(v[i]-min)/(max-min||1)]);return card(label,'<svg viewBox="0 0 300 100" role="img" aria-label="'+label+', evolución de enero a marzo"><polyline fill="none" stroke="#6d8965" stroke-width="3" points="'+xy.map(p=>p.join(',')).join(' ')+'"/>'+xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#365744"/>').join('')+'</svg><p>Primer registro: '+v[0]+' · Último: '+v.at(-1)+'</p>')}
-function progress(){return goals()+card('Mi registro',field('weight','Peso (kg)')+field('waist','Cintura (cm)')+field('notes','Notas','text')+'<label>Foto opcional<input id="photo" type="file" accept="image/*"></label>'+(day().photo?'<img alt="Foto del día" src="'+esc(day().photo)+'">':''))+['weight','waist','load','minutes','cardio'].map((k,i)=>chart(k,['Peso (kg)','Cintura (cm)','Carga (kg)','Trote (min)','Marcha y trote (min)'][i])).join('')+card('Copia personal','<p>El diario se guarda en este navegador. Si borras sus datos, se pierde el historial. La copia incluye las fotos.</p><button class="primary" id="export">Exportar diario</button>')}
+function dashboard(){
+ const current=Math.floor(index()/7);
+ const weeks=Array.from({length:13},()=>({run:0,lift:0,time:0,tennis:0}));
+ const loads=new Map();
+ for(const [dateKey,r] of records()){
+  const week=weeks[Math.floor((Date.parse(dateKey)-Date.parse(date.min))/604800000)];
+  if(!week)continue;
+  if(r.run)week.run++;
+  if(r.lift)week.lift++;
+  if(r.tennis)week.tennis++;
+  week.time+=Number(r.cardio||0);
+  for(const key of Object.keys(r)){
+   if(!/^ex\d+_name$/.test(key))continue;
+   const prefix=key.slice(0,-4);
+   const name=r[key]==='Otro'?r[prefix+'custom']:r[key];
+   const kg=Number(r[prefix+'kg']);
+   if(!name||!kg)continue;
+   if(!loads.has(name))loads.set(name,new Map());
+   const series=loads.get(name);
+   series.set(dateKey,Math.max(series.get(dateKey)||0,kg));
+  }
+ }
+ const w=weeks[current],previous=weeks[current-1];
+ const completed=Math.min(w.run,2)+Math.min(w.lift,1);
+ const percent=Math.round(completed*100/3);
+ const peak=Math.max(1,...weeks.map(x=>x.time));
+ const bars=weeks.map((x,i)=>'<div class="bar '+(i===current?'active':'')+'"><span style="height:'+100*x.time/peak+'%"></span><small>'+(i+1)+'</small></div>').join('');
+ const difference=previous?w.time-previous.time:0;
+ const comparison=previous?'Semana anterior: '+previous.time+' min · Cambio: '+(difference>0?'+':'')+Number(difference.toFixed(1))+' min':'La comparación comienza en la semana 2.';
+ const start=new Date(2027,0,1+current*7);
+ const end=new Date(2027,0,Math.min(90,7+current*7));
+ const short=d=>d.toLocaleDateString('es',{day:'numeric',month:'short'});
+ const rows=Array.from(loads,([name,series])=>{
+  const values=[...series.values()];
+  return '<p><b>'+esc(name)+'</b><br>'+values[0]+' → '+values.at(-1)+' kg · Máx. '+Math.max(...values)+' kg</p>';
+ }).join('');
+ return card('Semana '+(current+1)+' · '+short(start)+' al '+short(end),
+ '<div class="summary"><div class="ring" style="--pct:'+percent+'%"><strong>'+percent+'%</strong></div><div><b>'+completed+' de 3 sesiones</b><br>Resistencia · '+w.run+' / 2<br>Fuerza · '+w.lift+' / 1<br>Tenis opcional · '+w.tennis+'</div></div><p>Se cuentan hasta dos sesiones de resistencia y una de fuerza por semana del reto, de viernes a jueves.</p>',true)+
+ card('Minutos de resistencia','<strong class="total">'+Number(w.time.toFixed(1))+' min</strong><p>'+comparison+'</p><div class="bars" aria-hidden="true">'+bars+'</div><p>Semana del reto · La barra oscura indica la semana seleccionada. Cambia la fecha para consultar otra.</p><details><summary>Ver los datos de las 13 semanas</summary>'+weeks.map((x,i)=>'<p>Semana '+(i+1)+' · '+Number(x.time.toFixed(1))+' min</p>').join('')+'</details>')+
+ card('Carga por ejercicio',rows?'<p>Primera → última sesión · Mayor carga anotada por día en todo el reto.</p>'+rows:'Al registrar kilos en Ejercicio verás la primera carga, la más reciente y tu máximo para cada movimiento.');
+}
+function progress(){return dashboard()+card('Mi registro',field('weight','Peso (kg)')+field('waist','Cintura (cm)')+field('notes','Notas','text')+'<label>Foto opcional<input id="photo" type="file" accept="image/*"></label>'+(day().photo?'<img alt="Foto del día" src="'+esc(day().photo)+'">':''))+['weight','waist','load','minutes','cardio'].map((k,i)=>chart(k,['Peso (kg)','Cintura (cm)','Carga (kg)','Trote (min)','Marcha y trote (min)'][i])).join('')+goals()+card('Copia personal','<p>El diario se guarda en este navegador. Si borras sus datos, se pierde el historial. La copia incluye las fotos.</p><button class="primary" id="export">Exportar diario</button>')}
 function calendar(){let d=localDate();d.setDate(1);let month=d.getMonth(),cells='<span></span>'.repeat((d.getDay()+6)%7);while(d.getMonth()===month){let k=iso(d),done=Object.values(db.days[k]||{}).some(Boolean);cells+='<button aria-label="'+k+', '+activity(d)+(done?', con registro':'')+'" class="'+(done?'done ':'')+(k===date.value?'selected':'')+'" data-day="'+k+'">'+d.getDate()+'</button>';d.setDate(d.getDate()+1)}return card(localDate().toLocaleString('es',{month:'long'}),'<div class="grid">'+['L','M','X','J','V','S','D'].map(x=>'<b>'+x+'</b>').join('')+cells+'</div><p>Verde: día con registro. Cambia el mes con el selector de fecha.</p>')+card('Día seleccionado',activity(localDate())+' · '+(Object.values(day()).some(Boolean)?'Con registro':'Pendiente')+'<p><a href="#Inicio">Abrir diario del día</a></p>')}
 function render(){let t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'Inicio';document.querySelector('nav').innerHTML=tabs.map(n=>'<a href="#'+n+'" '+(n===t?'aria-current="page"':'')+'>'+n+'</a>').join('');view.innerHTML='<h2>'+t+'</h2>'+[home,workout,food,progress,calendar][tabs.indexOf(t)]()}
 window.addEventListener('hashchange',render);date.onchange=()=>{if(!date.value||!date.validity.valid)date.value=date.min;render()};
 view.onchange=async e=>{let el=e.target,k=el.dataset.field,d=date.value;if(el.id==='photo'){let f=el.files[0];if(!f)return;try{let img=new Image(),url=URL.createObjectURL(f);try{img.src=url;await img.decode();let c=document.createElement('canvas'),s=Math.min(1,500/Math.max(img.width,img.height));c.width=Math.max(1,img.width*s);c.height=Math.max(1,img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);(db.days[d]??={}).photo=c.toDataURL('image/jpeg',.65)}finally{URL.revokeObjectURL(url)}}catch{statusLine.textContent='No se pudo leer la imagen.';return}}else if(k){if(!el.validity.valid){el.reportValidity();return}(db.days[d]??={})[k]=el.type==='checkbox'?el.checked:el.value}else if(el.dataset.shop!==undefined)db.shopping[el.dataset.shop]=el.checked;else return;save();
-if(el.tagName==='SELECT')el.closest('.exercise').querySelector('.wide').hidden=el.value!=='Otro';
+if(el.tagName==='SELECT')el.closest('.exercise').querySelector('div.wide').hidden=el.value!=='Otro';
 if(k?.startsWith('station'))el.closest('details').querySelector('summary').textContent=el.closest('details').querySelector('summary').textContent.replace(/ ✓$/,'')+(el.checked?' ✓':'');
 if(k==='gentle'||el.id==='photo'||(location.hash==='#Progreso'&&el.type==='number')||!location.hash||location.hash==='#Inicio')render()};
 view.onclick=e=>{if(e.target.id==='usePlan'){addRoutine();return}if(['add','extra'].includes(e.target.id)){
@@ -170,7 +246,7 @@ view.onclick=e=>{if(e.target.id==='usePlan'){addRoutine();return}if(['add','extr
  if(e.target.id==='extra'){
  select.value='Otro';
  select.dispatchEvent(new Event('change',{bubbles:true}));
- rows.lastElementChild.querySelector('.wide input').focus();
+ rows.lastElementChild.querySelector('div.wide input').focus();
  }else select.focus();
  return;
 }
