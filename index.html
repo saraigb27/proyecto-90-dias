@@ -54,7 +54,7 @@ function plan(){
 }
 function guide(){
  const {week,interval}=plan();
- const tips={'Fuerza en casa':'Prueba una vuelta de los tres ejercicios con una silla y una pared.','Resistencia':interval+'. Empieza y termina con 5 minutos de marcha suave.',Tenis:'Tenis opcional. Si prefieres quedarte en casa, prueba una caminata suave.',Descanso:'Hoy toca recuperar. Puedes descansar o caminar un rato por casa.'};
+ const tips={'Fuerza en casa':'Cuerpo completo · '+routine().exercises.map(m=>m[0]).join(' · '),'Resistencia':interval+'. Empieza y termina con 5 minutos de marcha suave.',Tenis:'Tenis opcional. Si prefieres quedarte en casa, prueba una caminata suave.',Descanso:'Hoy toca recuperar. Puedes descansar o caminar un rato por casa.'};
  return card('Semana '+week+' · '+activity(localDate()),'<p>'+(day().gentle?'Versión suave: descansa o marcha despacio unos minutos.':tips[activity(localDate())])+'</p><p><a href="#Ejercicio">Ver el plan en casa</a> · <a href="#Progreso">Mis metas</a></p>')+
  '<details><summary>Mi primer HYROX individual</summary><p>En la prueba alternas 1 km de carrera con una estación, ocho veces. Estos 90 días son para ganar resistencia en casa. Puedes hacer todo el plan base sin máquinas y sin correr cinco minutos seguidos.</p></details>';
 }
@@ -62,7 +62,58 @@ function stationsPanel(){
  return card('Las 8 estaciones','<p>Estas son las distancias de la prueba individual. Para aprender, empieza con tramos cortos. Marca cada estación que practiques, aunque solo hagas una parte.</p>'+stations.map(([name,distance,tip],i)=>
  '<details><summary>'+(i+1)+'. '+name+(day()['station'+i]?' ✓':'')+'</summary>'+distance+' · '+tip+check('station'+i,'La practiqué hoy')+'</details>').join('')+'<a href="https://hyrox.com/the-fitness-race/" target="_blank" rel="noreferrer">Ver la prueba oficial</a>');
 }
-const choices=['Sentadilla a silla','Flexiones en pared','Elevaciones de talones','Remo con mancuerna','Puente de glúteos','Peso muerto rumano','Press de hombros','Zancadas','Sentadilla con mancuerna','Flexiones',...stations.map(s=>s[0]),'Otro'];
+const moves=[
+ ['Sentadilla libre','Lleva la cadera hacia atrás y baja hasta donde estés cómoda. Empuja el suelo para subir.'],
+ ['Zancada atrás con apoyo','Sujétate a una pared, da un paso atrás y flexiona un poco las rodillas. Vuelve al centro.',true],
+ ['Sentadilla sumo','Separa los pies algo más que los hombros. Baja con las rodillas en dirección a los dedos y vuelve a subir.'],
+ ['Paso lateral con semiflexión','Da un paso al lado, baja un poco la cadera y vuelve al centro.',true],
+ ['Puente de glúteos','Boca arriba, dobla las rodillas y apoya los pies. Eleva la cadera sin arquear la espalda y baja despacio.'],
+ ['Bisagra de cadera','De pie, suaviza las rodillas y lleva la cadera atrás con la espalda recta. Aprieta los glúteos al volver.'],
+ ['Abducción de cadera','De lado, sube la pierna superior sin girar la pelvis. Baja con control.',true],
+ ['Patada de glúteo','A cuatro apoyos, empuja un talón hacia arriba con la rodilla doblada y la espalda quieta.',true],
+ ['Flexiones inclinadas','Apoya las manos en una encimera firme. Acerca el pecho y empuja para volver. Usa la pared si te resulta difícil.'],
+ ['Press de hombros con botellas','Con botellas pequeñas o las manos vacías, empuja desde los hombros hacia arriba sin arquear la espalda.'],
+ ['Flexiones de rodillas','En el suelo, alinea hombros, cadera y rodillas. Dobla los codos y empuja. Puedes hacerlas contra una pared.'],
+ ['Press de pecho en el suelo','Boca arriba, con botellas pequeñas bien cerradas, empuja hacia el techo y baja hasta apoyar los brazos.'],
+ ['Remo con mochila','Sujeta una mochila ligera por las asas, inclina el torso desde la cadera y lleva los codos hacia atrás.'],
+ ['Apertura en W','Boca abajo, coloca los brazos en W. Eleva las manos y los codos unos centímetros, junta los omóplatos y baja.'],
+ ['Curl de bíceps con botellas','Mantén los codos junto al cuerpo. Acerca dos botellas pequeñas a los hombros y baja lentamente.'],
+ ['Remo a una mano','Apoya una mano en una mesa firme. Con la otra lleva una botella hacia la cintura y baja.',true],
+ ['Extensión alterna en cuadrupedia','A cuatro apoyos, alarga un brazo y la pierna contraria sin girar la cadera. Vuelve y cambia.',true],
+ ['Toques de talón','Boca arriba, eleva las rodillas dobladas y baja un talón por vez hasta tocar el suelo sin arquear la espalda.',true],
+ ['Marcha con carga lateral','Con una botella en una mano, marcha erguida sin inclinarte. Cuenta cada paso y cambia de mano al terminar.',true],
+ ['Rodilla al codo de pie','Acerca una rodilla al codo contrario a un ritmo controlado. Alterna lados.',true]
+];
+function routine(){
+ const {week}=plan();
+ const cycle=Math.floor((week-1)/4);
+ const exercises=[0,1,2,3,4].map(group=>moves[4*group+(week-1+cycle*group)%4]);
+ const rounds=day().gentle||week<=4?1:2;
+ const reps=day().gentle?4:week<=4?6:week<=8?6:8;
+ return {week,exercises,rounds,reps};
+}
+function routineGuide(){
+ const {week,exercises,rounds,reps}=routine();
+ return '<p><b>Semana '+week+' · Cuerpo completo</b></p><p>Marcha unos minutos para entrar en calor. Haz '+rounds+(rounds===1?' vuelta':' vueltas')+' a tu ritmo. Descansa entre movimientos y repite la dosis anterior si lo necesitas.</p>'+
+ exercises.map(([name,tip,side])=>'<details class="move"><summary>'+name+' · '+(side?reps/2+' por lado':reps+' reps')+'</summary><p>'+tip+'</p></details>').join('')+
+ '<p>Abre cada movimiento para ver cómo hacerlo. Las botellas y la mochila son opcionales. Puedes elegir otra variante en el registro.</p><button class="primary" id="usePlan">Añadir rutina al registro</button><p id="planStatus" role="status"></p>';
+}
+function addRoutine(){
+ const record=db.days[date.value]??={};
+ const names=new Set(Object.entries(record).filter(([k])=>/^ex\d+_name$/.test(k)).map(([,name])=>name));
+ let next=0;
+ let added=0;
+ for(const [name] of routine().exercises){
+  if(names.has(name))continue;
+  while(Object.keys(record).some(k=>k.startsWith('ex'+next+'_')&&record[k]))next++;
+  record['ex'+next+'_name']=name;
+  added++;
+ }
+ save();
+ render();
+ document.querySelector('#planStatus').textContent=added?'Anota las series, repeticiones y peso que hiciste. En ejercicios por lado, suma ambos lados.':'Ya tienes los cinco ejercicios en el registro.';
+}
+const choices=[...new Set([...moves.map(m=>m[0]),'Sentadilla a silla','Flexiones en pared','Elevaciones de talones','Remo con mancuerna','Puente de glúteos','Peso muerto rumano','Press de hombros','Zancadas','Sentadilla con mancuerna','Flexiones',...stations.map(s=>s[0]),'Otro'])];
 function exerciseRow(i){
  const prefix='ex'+i+'_';
  const selected=day()[prefix+'name']||'';
@@ -75,7 +126,7 @@ function strength(){
  const ids=Object.keys(day()).map(k=>/^ex(\d+)_/.exec(k)).filter(Boolean).map(m=>Number(m[1]));
  const count=Math.max(1,...ids.map(i=>i+1));
  const legacy=day().sets||day().load?field('sets','Registro anterior','text')+field('load','Carga anterior (kg)'):'';
- return card('Fuerza en casa · viernes','<p>Haz una vuelta con 5 repeticiones de cada movimiento. Descansa entre ejercicios. Cuando te resulte fácil, prueba 6 a 8 repeticiones y después una segunda vuelta.</p><ol><li><b>Sentadilla a silla.</b> Apoya una silla firme contra la pared. Siéntate lentamente y vuelve a levantarte.</li><li><b>Flexiones en pared.</b> Apoya las manos a la altura del pecho, acerca el torso doblando los codos y empuja para volver.</li><li><b>Elevaciones de talones.</b> Sujétate al respaldo, sube de puntillas y baja despacio.</li></ol><details><summary>¿Qué pongo en cada campo?</summary>Una serie es un grupo de repeticiones. Si haces 8 sentadillas, descansas y haces otras 8, anota 2 series y 8 reps. Para recorridos, escribe los metros por serie. Anota el peso por mancuerna o 0 si usaste tu propio cuerpo.</details>'+legacy+'<div id="rows">'+Array.from({length:count},(_,i)=>exerciseRow(i)).join('')+'</div><button id="add">+ Añadir ejercicio</button> <button id="extra">+ Otro ejercicio</button>'+check('lift','Completé mi sesión de fuerza'));
+ return card('Fuerza en casa · viernes',routineGuide()+'<details><summary>¿Qué pongo en cada campo?</summary>Una serie es un grupo de repeticiones. Si haces 8 sentadillas, descansas y haces otras 8, anota 2 series y 8 reps. Para recorridos, escribe los metros por serie. Anota el peso por mancuerna o 0 si usaste tu propio cuerpo.</details>'+legacy+'<div id="rows">'+Array.from({length:count},(_,i)=>exerciseRow(i)).join('')+'</div><button id="add">+ Añadir ejercicio</button> <button id="extra">+ Otro ejercicio</button>'+check('lift','Completé mi sesión de fuerza'));
 }
 function goals(){
  const days=records().map(([,r])=>r);
@@ -96,12 +147,12 @@ function workout(){
  '<p>Puedes marchar toda la sesión. Mantén un ritmo que te permita conversar. Si te cuesta, reduce las rondas o repite la semana anterior antes de avanzar.</p>'+
  (day().gentle?'<p>Hoy elegiste la versión suave. Descansa o marcha despacio unos minutos.</p>':'')+
  check('run','Completé mi sesión de resistencia')+field('cardio','Minutos totales de marcha y trote')+field('minutes','Minutos de trote dentro del total (opcional)')+field('km','Distancia en km (opcional)'));
- return card('Mi semana en casa','Martes y jueves · resistencia<br>Viernes · fuerza sin equipo<br>Segundo y cuarto sábado · tenis opcional',true)+
+ return card('Mi semana en casa','Martes y jueves · resistencia<br>Viernes · fuerza de cuerpo completo<br>Segundo y cuarto sábado · tenis opcional',true)+
  (localDate().getDay()===5?strength()+cardio:cardio+strength())+
  card('Tenis',check('tennis','Jugué tenis')+field('tennisTime','Duración (min)'))+
  '<details><summary>Para más adelante · las estaciones de HYROX</summary>'+stationsPanel()+'</details>';
 }
-function food(){return card('Mi plato equilibrado','<div class="plate" role="img" aria-label="Medio plato de verduras, un cuarto de proteína y un cuarto de cereales o tubérculos"></div><p>½ verduras y hortalizas</p><p>¼ proteína, como huevo o legumbres</p><p>¼ cereales o tubérculos, como arroz o papa</p>')+card('Comidas fáciles',meals.map(([n,r])=>'<details><summary>'+n+'</summary>'+r+'</details>').join(''))+card('Menú semanal',['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'].map((n,i)=>'<p>'+n+' · '+meals[i%4][0]+'</p>').join('')+field('menu','Mi comida de hoy','text'))+card('Lista de supermercado',['Verduras','Fruta','Garbanzos','Arroz','Huevos','Pollo','Tortillas','Frijoles'].map((n,i)=>check(i,n,db.shopping,'shop')).join(''))}
+function food(){return card('Alimentación y fuerza','<p>Para apoyar la pérdida de grasa y conservar músculo, combina tu entrenamiento con comidas equilibradas. Incluye una fuente de proteína como huevo, pollo o legumbres, verduras y una porción de arroz, papa o pan. Ajusta las cantidades según tu hambre y tu actividad.</p>',true)+card('Mi plato equilibrado','<div class="plate" role="img" aria-label="Medio plato de verduras, un cuarto de proteína y un cuarto de cereales o tubérculos"></div><p>½ verduras y hortalizas</p><p>¼ proteína, como huevo o legumbres</p><p>¼ cereales o tubérculos, como arroz o papa</p>')+card('Comidas fáciles',meals.map(([n,r])=>'<details><summary>'+n+'</summary>'+r+'</details>').join(''))+card('Menú semanal',['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'].map((n,i)=>'<p>'+n+' · '+meals[i%4][0]+'</p>').join('')+field('menu','Mi comida de hoy','text'))+card('Lista de supermercado',['Verduras','Fruta','Garbanzos','Arroz','Huevos','Pollo','Tortillas','Frijoles'].map((n,i)=>check(i,n,db.shopping,'shop')).join(''))}
 function chart(k,label){let points=records().filter(([,r])=>r[k]!==undefined&&r[k]!==''),v=points.map(([,r])=>Number(r[k]));if(!v.length)return '';let min=Math.min(...v),max=Math.max(...v),xy=points.map(([d],i)=>[8+284*(Date.parse(d)-Date.parse(date.min))/86400000/89,85-65*(v[i]-min)/(max-min||1)]);return card(label,'<svg viewBox="0 0 300 100" role="img" aria-label="'+label+', evolución de enero a marzo"><polyline fill="none" stroke="#6d8965" stroke-width="3" points="'+xy.map(p=>p.join(',')).join(' ')+'"/>'+xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#365744"/>').join('')+'</svg><p>Primer registro: '+v[0]+' · Último: '+v.at(-1)+'</p>')}
 function progress(){return goals()+card('Mi registro',field('weight','Peso (kg)')+field('waist','Cintura (cm)')+field('notes','Notas','text')+'<label>Foto opcional<input id="photo" type="file" accept="image/*"></label>'+(day().photo?'<img alt="Foto del día" src="'+esc(day().photo)+'">':''))+['weight','waist','load','minutes','cardio'].map((k,i)=>chart(k,['Peso (kg)','Cintura (cm)','Carga (kg)','Trote (min)','Marcha y trote (min)'][i])).join('')+card('Copia personal','<p>El diario se guarda en este navegador. Si borras sus datos, se pierde el historial. La copia incluye las fotos.</p><button class="primary" id="export">Exportar diario</button>')}
 function calendar(){let d=localDate();d.setDate(1);let month=d.getMonth(),cells='<span></span>'.repeat((d.getDay()+6)%7);while(d.getMonth()===month){let k=iso(d),done=Object.values(db.days[k]||{}).some(Boolean);cells+='<button aria-label="'+k+', '+activity(d)+(done?', con registro':'')+'" class="'+(done?'done ':'')+(k===date.value?'selected':'')+'" data-day="'+k+'">'+d.getDate()+'</button>';d.setDate(d.getDate()+1)}return card(localDate().toLocaleString('es',{month:'long'}),'<div class="grid">'+['L','M','X','J','V','S','D'].map(x=>'<b>'+x+'</b>').join('')+cells+'</div><p>Verde: día con registro. Cambia el mes con el selector de fecha.</p>')+card('Día seleccionado',activity(localDate())+' · '+(Object.values(day()).some(Boolean)?'Con registro':'Pendiente')+'<p><a href="#Inicio">Abrir diario del día</a></p>')}
@@ -111,7 +162,7 @@ view.onchange=async e=>{let el=e.target,k=el.dataset.field,d=date.value;if(el.id
 if(el.tagName==='SELECT')el.closest('.exercise').querySelector('.wide').hidden=el.value!=='Otro';
 if(k?.startsWith('station'))el.closest('details').querySelector('summary').textContent=el.closest('details').querySelector('summary').textContent.replace(/ ✓$/,'')+(el.checked?' ✓':'');
 if(k==='gentle'||el.id==='photo'||(location.hash==='#Progreso'&&el.type==='number')||!location.hash||location.hash==='#Inicio')render()};
-view.onclick=e=>{if(['add','extra'].includes(e.target.id)){
+view.onclick=e=>{if(e.target.id==='usePlan'){addRoutine();return}if(['add','extra'].includes(e.target.id)){
  const rows=document.querySelector('#rows');
  const i=rows.children.length;
  rows.insertAdjacentHTML('beforeend',exerciseRow(i));
