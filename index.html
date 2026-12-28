@@ -1,7 +1,7 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#365744"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'"><title>Proyecto 90 días</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#365744"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'"><link rel="stylesheet" href="platos.css"><title>Proyecto 90 días</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#294337;font:16px/1.55 system-ui}header,main,nav{max-width:840px;margin:auto;padding:16px}header{padding-top:36px}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.12}h1{font-size:clamp(36px,7vw,64px);margin:4px 0 16px}h2{font-size:32px;margin:4px 0 18px}h3{font-size:23px;margin:6px 0 12px}small{letter-spacing:.09em}nav{display:flex;gap:5px;flex-wrap:wrap}button,nav a,input,select,textarea{font:inherit;color:inherit}nav a,button{padding:10px 14px;border-radius:24px;border:1px solid #afbcaa;background:white;text-decoration:none;cursor:pointer}a[aria-current],button.primary{background:#365744;color:white}article{background:white;border:1px solid #d8ddd0;border-radius:20px;padding:20px;margin:12px 0}article.accent{background:#dde7d8}label{display:block;padding:7px 0}input:not([type=checkbox]),select,textarea{width:100%;padding:9px;background:#fafaf6;border:1px solid #a9b5a6;border-radius:8px}input[type=checkbox]{accent-color:#365744;width:20px;height:20px;vertical-align:middle}progress{width:100%;accent-color:#52775b}.plate{width:150px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#b87d52 0 25%,#e4c477 25% 50%,#779d73 50%);border:8px solid white;box-shadow:0 0 0 2px #b8bcae;float:left;margin:0 22px 14px 0}article:after{content:'';display:block;clear:both}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.grid button{padding:6px 0;border-radius:8px;min-height:40px}.done{background:#c4d9be}.selected{outline:2px solid #365744}main{padding-bottom:50px}img{max-width:100%;max-height:230px}svg{width:100%;height:110px}#notice{color:#8a3028}p{margin:8px 0}summary{cursor:pointer;padding:8px 0}figure{margin:0} @media(max-width:430px){nav a{font-size:14px;padding:10px}.plate{float:none;margin:12px auto}}
-.exercise{border-top:1px solid #d4dece;padding:12px 0;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}.exercise label{min-width:0;font-size:14px}.exercise input,.exercise select{font-size:16px;min-width:0}.wide{grid-column:1/-1}.goal{padding:14px 0;border-top:1px solid #d4dece}a{color:#31543e}summary{font-weight:600}@media(max-width:600px){.exercise{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise label:first-child{grid-column:1/-1}} blockquote{margin:6px 0 20px;padding:8px 18px;border-left:3px solid #87a182;font:italic 24px/1.35 Georgia;color:#365744}.summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.ring{display:grid;place-items:center;width:102px;height:102px;border-radius:50%;background:conic-gradient(#365744 var(--pct),#fff var(--pct))}.ring strong{background:#dde7d8;border-radius:50%;width:80px;line-height:80px;text-align:center;font-size:23px}.total{font:36px Georgia}.bars{display:flex;height:115px;gap:4px;margin:18px 0 32px}.bar{flex:1;position:relative;background:#f3f4ef;display:flex;align-items:end;border-radius:5px}.bar span{background:#90ad89;width:100%;border-radius:4px}.bar small{position:absolute;top:100%;width:100%;text-align:center;font-size:11px;letter-spacing:0}.bar.active{outline:1px solid #365744}.active span{background:#365744}.goal,article{overflow-wrap:anywhere}</style><header><small>ENERO — MARZO 2027</small><h1>Proyecto 90 días</h1>Mi primer HYROX · Base en casa</header><nav aria-label="Secciones"></nav><main><label>Día del diario<input id="date" type="date" min="2027-01-01" max="2027-03-31"></label><p id="notice" role="alert"></p><section id="view"></section><p id="status" role="status"></p></main>
+.exercise{border-top:1px solid #d4dece;padding:12px 0;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}.exercise label{min-width:0;font-size:14px}.exercise input,.exercise select{font-size:16px;min-width:0}.wide{grid-column:1/-1}.goal{padding:14px 0;border-top:1px solid #d4dece}a{color:#31543e}summary{font-weight:600}@media(max-width:600px){.exercise{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise label:first-child{grid-column:1/-1}} blockquote{margin:6px 0 20px;padding:8px 18px;border-left:3px solid #87a182;font:italic 24px/1.35 Georgia;color:#365744}.summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.ring{display:grid;place-items:center;width:102px;height:102px;border-radius:50%;background:conic-gradient(#365744 var(--pct),#fff var(--pct))}.ring strong{background:#dde7d8;border-radius:50%;width:80px;line-height:80px;text-align:center;font-size:23px}.total{font:36px Georgia}.bars{display:flex;height:115px;gap:4px;margin:18px 0 32px}.bar{flex:1;position:relative;background:#f3f4ef;display:flex;align-items:end;border-radius:5px}.bar span{background:#90ad89;width:100%;border-radius:4px}.bar small{position:absolute;top:100%;width:100%;text-align:center;font-size:11px;letter-spacing:0}.bar.active{outline:1px solid #365744}.active span{background:#365744}.goal,article{overflow-wrap:anywhere}.dish{width:min(100%,300px);aspect-ratio:1;background-size:300% auto;border-radius:16px;margin:10px auto;background-repeat:no-repeat}.demonstration a{display:inline-block;background:#e4ecde;padding:10px 14px;border-radius:12px;font-weight:600}.demonstration span{display:block;font-size:14px;margin-top:6px}.demoSlot{grid-column:1/-1}.demoSlot:empty{display:none}</style><header><small>ENERO — MARZO 2027</small><h1>Proyecto 90 días</h1>Mi primer HYROX · Base en casa</header><nav aria-label="Secciones"></nav><main><label>Día del diario<input id="date" type="date" min="2027-01-01" max="2027-03-31"></label><p id="notice" role="alert"></p><section id="view"></section><p id="status" role="status"></p></main>
 <script>
 'use strict';
 const tabs=['Inicio','Ejercicio','Comida','Progreso','Calendario'],key='proyecto90.2027.v1',date=document.querySelector('#date'),view=document.querySelector('#view'),statusLine=document.querySelector('#status');
@@ -60,7 +60,7 @@ function guide(){
 }
 function stationsPanel(){
  return card('Las 8 estaciones','<p>Estas son las distancias de la prueba individual. Para aprender, empieza con tramos cortos. Marca cada estación que practiques, aunque solo hagas una parte.</p>'+stations.map(([name,distance,tip],i)=>
- '<details><summary>'+(i+1)+'. '+name+(day()['station'+i]?' ✓':'')+'</summary>'+distance+' · '+tip+check('station'+i,'La practiqué hoy')+'</details>').join('')+'<a href="https://hyrox.com/the-fitness-race/" target="_blank" rel="noreferrer">Ver la prueba oficial</a>');
+ '<details><summary>'+(i+1)+'. '+name+(day()['station'+i]?' ✓':'')+'</summary>'+distance+' · '+tip+demo(name)+check('station'+i,'La practiqué hoy')+'</details>').join('')+'<a href="https://hyrox.com/the-fitness-race/" target="_blank" rel="noreferrer">Ver la prueba oficial</a>');
 }
 const moves=[
  ['Sentadilla libre','Lleva la cadera hacia atrás y baja hasta donde estés cómoda. Empuja el suelo para subir.'],
@@ -111,11 +111,96 @@ function routine(){
  const reps=day().gentle?4:week<=4?6:week<=8?6:8;
  return {week,exercises,rounds,reps};
 }
+const demonstrations={
+ "Sentadilla libre": "https://na.physitrack.com/home-exercise-video/bodyweight-squat---version-2",
+ "Zancada atrás con apoyo": "https://au.physitrack.com/home-exercise-video/lunge-reverse",
+ "Sentadilla sumo": "https://na.physitrack.com/home-exercise-video/sumo-dumbbell-squat",
+ "Paso lateral con semiflexión": "https://www.muscleandstrength.com/exercises/lateral-band-walk",
+ "Puente de glúteos": "https://na.physitrack.com/home-exercise-video/glute-bridge-on-mat",
+ "Bisagra de cadera": "https://ie.physitrack.com/home-exercise-video/straight-leg-hip-hinge",
+ "Abducción de cadera": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program/",
+ "Patada de glúteo": "https://www.physitrack.com/exercise-library/how-to-perform-the-donkey-kicks-exercise",
+ "Flexiones inclinadas": "https://www.muscleandstrength.com/exercises/incline-push-ups.html",
+ "Press de hombros con botellas": "https://us.physitrack.com/home-exercise-video/standing-dumbbell-shoulder-press",
+ "Flexiones de rodillas": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/modified-pushup/vid-20084674",
+ "Press de pecho en el suelo": "https://na.physitrack.com/home-exercise-video/dumbbell-floor-press",
+ "Remo con mochila": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/bent-over-row/vid-20084680",
+ "Apertura en W": "https://na.physitrack.com/home-exercise-video/shoulder-w-raise-in-prone",
+ "Curl de bíceps con botellas": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675?reDate=18062020",
+ "Remo a una mano": "https://na.physitrack.com/home-exercise-video/single-arm-dumbbell-row",
+ "Extensión alterna en cuadrupedia": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/",
+ "Toques de talón": "https://ca.physitrack.com/home-exercise-video/table-top-alternate-ll-lowering-in-flexion",
+ "Marcha con carga lateral": "https://us.physitrack.com/home-exercise-video/suitcase-carry-with-a-dumbbell",
+ "Rodilla al codo de pie": "https://na.physitrack.com/home-exercise-video/standing-high-knee-march-%25e2%2580%2593-knee-to-elbow",
+ "Sentadilla con kettlebell": "https://us.physitrack.com/home-exercise-video/goblet-squat---weights",
+ "Sentadilla sumo con mancuerna": "https://na.physitrack.com/home-exercise-video/sumo-dumbbell-squat",
+ "Pasos laterales con minibanda": "https://www.muscleandstrength.com/exercises/lateral-band-walk",
+ "Puente con minibanda": "https://www.muscleandstrength.com/exercises/banded-glute-bridge",
+ "Peso muerto rumano con mancuernas": "https://www.muscleandstrength.com/exercises/romanian-deadlift",
+ "Aperturas con minibanda": "https://ca.physitrack.com/home-exercise-video/sitting-hip-abduction-with-resistance",
+ "Aducción de cadera de lado": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program/",
+ "Press de hombros con mancuernas": "https://us.physitrack.com/home-exercise-video/standing-dumbbell-shoulder-press",
+ "Press de pecho con mancuernas": "https://na.physitrack.com/home-exercise-video/dumbbell-floor-press",
+ "Remo con mancuerna": "https://na.physitrack.com/home-exercise-video/single-arm-dumbbell-row",
+ "Aperturas con banda elástica": "https://us.physitrack.com/home-exercise-video/banded-pull-apart-in-standing",
+ "Curl de bíceps con mancuernas": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675?reDate=18062020",
+ "Marcha con kettlebell": "https://us.physitrack.com/home-exercise-video/suitcase-carry-with-a-dumbbell",
+ "Peso muerto rumano con barra": "https://us.physitrack.com/home-exercise-video/romanian-deadlift-%2528rdl%2529",
+ "Sentadilla con disco": "https://us.physitrack.com/home-exercise-video/goblet-squat---weights",
+ "Marcha con mancuernas": "https://uk.physitrack.com/home-exercise-video/lifting-and-carrying---farmers-walk",
+ "Sentadilla a silla": "https://uk.physitrack.com/home-exercise-video/squat-with-reach-back-for-chair",
+ "Flexiones en pared": "https://au.physitrack.com/home-exercise-video/wall-push-up-v1",
+ "Elevaciones de talones": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/calf-raise/vid-20084681",
+ "Peso muerto rumano": "https://us.physitrack.com/home-exercise-video/romanian-deadlift-%2528rdl%2529",
+ "Press de hombros": "https://us.physitrack.com/home-exercise-video/standing-dumbbell-shoulder-press",
+ "Zancadas": "https://au.physitrack.com/home-exercise-video/lunge-reverse",
+ "Sentadilla con mancuerna": "https://us.physitrack.com/home-exercise-video/goblet-squat---weights",
+ "Flexiones": "https://ca.physitrack.com/home-exercise-video/strengthening-push-up",
+ "SkiErg": "https://www.concept2.com/training/skierg-technique",
+ "Empuje de trineo": "https://cdn.muscleandstrength.com/exercises/sled-push",
+ "Arrastre de trineo": "https://www.youtube.com/watch?v=a4q1hlmSQic",
+ "Burpee con salto largo": "https://www.youtube.com/watch?v=W5gc1Inyha0",
+ "Remo en máquina": "https://www.concept2.com/training/rowing-technique",
+ "Caminata del granjero": "https://uk.physitrack.com/home-exercise-video/lifting-and-carrying---farmers-walk",
+ "Zancadas con saco": "https://www.youtube.com/watch?v=AVSKV8A6BtI",
+ "Wall balls": "https://www.crossfit.com/essentials/the-wall-ball",
+ "Marcha": "https://na.physitrack.com/home-exercise-video/marching-in-place",
+ "Trote": "https://us.physitrack.com/home-exercise-video/jogging-on-spot",
+ "Cuica": "https://ie.physitrack.com/home-exercise-video/rope-skipping%252c-basic-bounce"
+};
+function demo(name){
+ const url=demonstrations[name];
+ if(!url)return '';
+ const provider=new URL(url).hostname.split('.').at(-2);
+ const sources={physitrack:'Physitrack',mayoclinic:'Mayo Clinic',orthoinfo:'AAOS',acefitness:'ACE',muscleandstrength:'Muscle & Strength',concept2:'Concept2',youtube:'YouTube',crossfit:'CrossFit'};
+ const notes={
+ 'Abducción de cadera':'Busca el ejercicio 5, con la pierna superior.',
+ 'Aducción de cadera de lado':'Busca el ejercicio 6, con la pierna inferior.',
+ 'Sentadilla con kettlebell':'La demostración usa una mancuerna junto al pecho.',
+ 'Sentadilla con disco':'Variante con mancuerna junto al pecho.',
+ 'Sentadilla sumo':'Puedes practicarla sin la pesa del video.',
+ 'Zancada atrás con apoyo':'Puedes apoyarte en la pared.',
+ 'Paso lateral con semiflexión':'Puedes omitir la banda del video.',
+ 'Marcha con kettlebell':'El ejemplo camina con mancuerna. En casa marcha en el sitio.',
+ 'Marcha con carga lateral':'El ejemplo muestra un desplazamiento con mancuerna.',
+ 'Marcha con mancuernas':'Puedes hacer los pasos en el sitio.',
+ 'Peso muerto rumano con mancuernas':'La referencia usa barra. Lleva las mancuernas junto a los muslos.',
+ 'Remo con mochila':'Variante con mancuerna. Sujeta la mochila con ambas manos.',
+ 'Toques de talón':'La referencia eleva el torso. Puedes dejar la cabeza apoyada.',
+ 'Elevaciones de talones':'Empieza sin las pesas del video.'
+ };
+ const note=notes[name]||(name.includes('botellas')?'El ejemplo utiliza mancuernas.':'');
+ return '<p class="demonstration"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+(provider==='orthoinfo'||provider==='acefitness'?'Ver imágenes':'Ver demostración')+' · '+sources[provider]+' ↗</a>'+(note?'<span>'+note+'</span>':'')+'</p>';
+}
+function dish(dayIndex,column,name){
+ const sheet=Math.floor(dayIndex/3);
+ return '<div class="dish dish'+sheet+'" role="img" aria-label="'+esc(name)+', imagen ilustrativa" style="background-position:'+column*50+'% '+(dayIndex%3)*50+'%"></div>';
+}
 function routineGuide(){
  const {week,exercises,rounds,reps}=routine();
  return '<p><b>Semana '+week+' · Cuerpo completo</b></p><p>Marcha unos minutos para entrar en calor. Haz '+rounds+(rounds===1?' vuelta':' vueltas')+' a tu ritmo. Descansa entre movimientos y repite la dosis anterior si lo necesitas.</p>'+
- exercises.map(([name,tip,side])=>'<details class="move"><summary>'+name+' · '+(side?reps/2+' por lado':reps+' reps')+'</summary><p>'+tip+'</p></details>').join('')+
- '<p>Abre cada movimiento para ver cómo hacerlo. Aprende primero el movimiento sin carga. Usa resistencia ligera y añade discos solo si controlas la barra. Puedes elegir otra variante en el registro.</p><button class="primary" id="usePlan">Añadir rutina al registro</button><p id="planStatus" role="status"></p>';
+ exercises.map(([name,tip,side])=>'<details class="move"><summary>'+name+' · '+(side?reps/2+' por lado':reps+' reps')+'</summary><p>'+tip+'</p>'+demo(name)+'</details>').join('')+
+ '<p>Abre cada movimiento para ver la técnica. Las demostraciones externas se abren en otra pestaña y pueden estar en inglés. Aprende primero el movimiento sin carga. Usa resistencia ligera y añade discos solo si controlas la barra. Puedes elegir otra variante en el registro.</p><button class="primary" id="usePlan">Añadir rutina al registro</button><p id="planStatus" role="status"></p>';
 }
 function addRoutine(){
  const record=db.days[date.value]??={};
@@ -139,7 +224,7 @@ function exerciseRow(i){
  const options=choices.map(name=>'<option '+(name===selected?'selected':'')+'>'+name+'</option>').join('');
  return '<div class="exercise"><label>Ejercicio '+(i+1)+'<select data-field="'+prefix+'name"><option value="">Elegir…</option>'+options+'</select></label>'+
  field(prefix+'sets','Series')+field(prefix+'reps','Reps o m')+field(prefix+'kg','Peso (kg)')+'<details class="wide" '+(day()[prefix+'band']?'open':'')+'><summary>Banda o carga adicional</summary>'+field(prefix+'band','Color, resistencia o discos','text')+'</details>'+
- '<div class="wide" '+(selected==='Otro'?'':'hidden')+'>'+field(prefix+'custom','Nombre del ejercicio extra','text')+'</div></div>';
+ '<div class="wide" '+(selected==='Otro'?'':'hidden')+'>'+field(prefix+'custom','Nombre del ejercicio extra','text')+'</div><div class="demoSlot">'+demo(selected)+'</div></div>';
 }
 function strength(){
  const ids=Object.keys(day()).map(k=>/^ex(\d+)_/.exec(k)).filter(Boolean).map(m=>Number(m[1]));
@@ -165,7 +250,7 @@ function workout(){
  '<p>Martes y jueves, en un espacio despejado de casa.</p><ol><li>Marcha suave durante 5 minutos.</li><li><b>'+interval+'.</b></li><li>Termina con 5 minutos de marcha suave.</li></ol>'+
  '<p>Puedes marchar toda la sesión. Mantén un ritmo que te permita conversar. Si te cuesta, reduce las rondas o repite la semana anterior antes de avanzar.</p>'+
  (day().gentle?'<p>Hoy elegiste la versión suave. Descansa o marcha despacio unos minutos.</p>':'')+
- '<details><summary>Opcional · cuica</summary>Practica el giro sin saltar. Cuando estés cómoda, sustituye un tramo rápido por 10 segundos de saltos bajos y completa el tramo marchando. Cuenta esos segundos dentro del tiempo total.</details>'+field('rope','Cuica (segundos, opcional)')+check('run','Completé mi sesión de resistencia')+field('cardio','Minutos totales de marcha y trote')+field('minutes','Minutos de trote dentro del total (opcional)')+field('km','Distancia en km (opcional)'));
+ '<details><summary>Cómo marchar y trotar en casa</summary>Marcha en el sitio'+demo('Marcha')+'Trote en el sitio'+demo('Trote')+'</details><details><summary>Opcional · cuica</summary>Practica el giro sin saltar. Cuando estés cómoda, sustituye un tramo rápido por 10 segundos de saltos bajos y completa el tramo marchando. Cuenta esos segundos dentro del tiempo total.'+demo('Cuica')+'</details>'+field('rope','Cuica (segundos, opcional)')+check('run','Completé mi sesión de resistencia')+field('cardio','Minutos totales de marcha y trote')+field('minutes','Minutos de trote dentro del total (opcional)')+field('km','Distancia en km (opcional)'));
  return card('Mi semana en casa','Martes y jueves · resistencia<br>Viernes · fuerza de cuerpo completo<br>Segundo y cuarto sábado · tenis opcional',true)+
  (localDate().getDay()===5?strength()+cardio:cardio+strength())+
  card('Tenis',check('tennis','Jugué tenis')+field('tennisTime','Duración (min)'))+
@@ -183,9 +268,9 @@ const menuDays=[
 function mealPlan(){
  const labels=['Desayuno','Almuerzo','Cena'];
  const today=(localDate().getDay()+6)%7;
- const menu=menuDays[today].map(([name,recipe],i)=>'<details open><summary>'+labels[i]+' · '+name+'</summary>'+recipe+'</details>').join('');
- const week=menuDays.map((items,i)=>'<details><summary>'+['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]+'</summary>'+items.map(([n,r],j)=>'<p><b>'+labels[j]+' · '+n+'</b><br>'+r+'</p>').join('')+'</details>').join('');
- return card('Menú del día',menu+field('menu','Lo que comí o cambié','text'),true)+card('7 días de ideas',week);
+ const menu=menuDays[today].map(([name,recipe],i)=>'<details open><summary>'+labels[i]+' · '+name+'</summary>'+dish(today,i,name)+recipe+'</details>').join('');
+ const week=menuDays.map((items,i)=>'<details><summary>'+['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]+'</summary>'+items.map(([n,r],j)=>'<p><b>'+labels[j]+' · '+n+'</b></p>'+dish(i,j,n)+'<p>'+r+'</p>').join('')+'</details>').join('');
+ return card('Menú del día','<p>Imágenes ilustrativas generadas con IA.</p>'+menu+field('menu','Lo que comí o cambié','text'),true)+card('7 días de ideas',week);
 }
 function food(){return mealPlan()+card('Mi plato equilibrado','<div class="plate" role="img" aria-label="Medio plato de verduras, un cuarto de proteína y un cuarto de cereales o tubérculos"></div><p>½ verduras y hortalizas</p><p>¼ proteína, como huevo o legumbres</p><p>¼ cereales o tubérculos, como arroz o papa</p>')+card('Lista de supermercado',['Verduras','Fruta','Garbanzos','Arroz','Huevos','Pollo','Tortillas','Frijoles','Avena, pan y pasta','Yogur, leche y queso fresco','Maní y canela','Palta y limón','Lentejas y quinua','Atún y pescado','Carne','Papa, zapallo y caldo'].map((n,i)=>check(i,n,db.shopping,'shop')).join(''))}
 function chart(k,label){let points=records().filter(([,r])=>r[k]!==undefined&&r[k]!==''),v=points.map(([,r])=>Number(r[k]));if(!v.length)return '';let min=Math.min(...v),max=Math.max(...v),xy=points.map(([d],i)=>[8+284*(Date.parse(d)-Date.parse(date.min))/86400000/89,85-65*(v[i]-min)/(max-min||1)]);return card(label,'<svg viewBox="0 0 300 100" role="img" aria-label="'+label+', evolución de enero a marzo"><polyline fill="none" stroke="#6d8965" stroke-width="3" points="'+xy.map(p=>p.join(',')).join(' ')+'"/>'+xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#365744"/>').join('')+'</svg><p>Primer registro: '+v[0]+' · Último: '+v.at(-1)+'</p>')}
@@ -235,6 +320,7 @@ function calendar(){let d=localDate();d.setDate(1);let month=d.getMonth(),cells=
 function render(){let t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'Inicio';document.querySelector('nav').innerHTML=tabs.map(n=>'<a href="#'+n+'" '+(n===t?'aria-current="page"':'')+'>'+n+'</a>').join('');view.innerHTML='<h2>'+t+'</h2>'+[home,workout,food,progress,calendar][tabs.indexOf(t)]()}
 window.addEventListener('hashchange',render);date.onchange=()=>{if(!date.value||!date.validity.valid)date.value=date.min;render()};
 view.onchange=async e=>{let el=e.target,k=el.dataset.field,d=date.value;if(el.id==='photo'){let f=el.files[0];if(!f)return;try{let img=new Image(),url=URL.createObjectURL(f);try{img.src=url;await img.decode();let c=document.createElement('canvas'),s=Math.min(1,500/Math.max(img.width,img.height));c.width=Math.max(1,img.width*s);c.height=Math.max(1,img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);(db.days[d]??={}).photo=c.toDataURL('image/jpeg',.65)}finally{URL.revokeObjectURL(url)}}catch{statusLine.textContent='No se pudo leer la imagen.';return}}else if(k){if(!el.validity.valid){el.reportValidity();return}(db.days[d]??={})[k]=el.type==='checkbox'?el.checked:el.value}else if(el.dataset.shop!==undefined)db.shopping[el.dataset.shop]=el.checked;else return;save();
+if(el.tagName==='SELECT')el.closest('.exercise').querySelector('.demoSlot').innerHTML=demo(el.value);
 if(el.tagName==='SELECT')el.closest('.exercise').querySelector('div.wide').hidden=el.value!=='Otro';
 if(k?.startsWith('station'))el.closest('details').querySelector('summary').textContent=el.closest('details').querySelector('summary').textContent.replace(/ ✓$/,'')+(el.checked?' ✓':'');
 if(k==='gentle'||el.id==='photo'||(location.hash==='#Progreso'&&el.type==='number')||!location.hash||location.hash==='#Inicio')render()};
